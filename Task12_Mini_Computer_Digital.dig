@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>1</version>
+  <attributes/>
+  <visualElements>
+    <!-- Master System Clock -->
+    <visualElement>
+      <elementName>Clock</elementName>
+      <elementAttributes><entry><string>Label</string><string>SYS_CLK</string></entry></elementAttributes>
+      <pos x="100" y="160"/>
+    </visualElement>
+    
+    <!-- 1. Program Counter (4-bit) -->
+    <visualElement>
+      <elementName>Counter</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>PC</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="200" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes><entry><string>Value</string><long>1</long></entry></elementAttributes>
+      <pos x="160" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes><entry><string>Label</string><string>PC_Reset</string></entry></elementAttributes>
+      <pos x="160" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>PC_VAL</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="300" y="140"/>
+    </visualElement>
+    
+    <!-- 2. Operand Register B (4-bit) -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>Operand_B</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+        <entry><string>Default</string><int>5</int></entry>
+      </elementAttributes>
+      <pos x="160" y="260"/>
+    </visualElement>
+    
+    <!-- 3. Arithmetic Logic Unit: ADD and XOR -->
+    <visualElement>
+      <elementName>Add</elementName>
+      <elementAttributes><entry><string>Bits</string><int>4</int></entry></elementAttributes>
+      <pos x="360" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>XOr</elementName>
+      <elementAttributes><entry><string>Bits</string><int>4</int></entry></elementAttributes>
+      <pos x="360" y="320"/>
+    </visualElement>
+    
+    <!-- ALU Function Multiplexer -->
+    <visualElement>
+      <elementName>Multiplexer</elementName>
+      <elementAttributes>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="480" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>ALU_Op</string></entry>
+        <entry><string>Description</string><string>0=ADD, 1=XOR</string></entry>
+      </elementAttributes>
+      <pos x="480" y="380"/>
+    </visualElement>
+    
+    <!-- 4. Accumulator Register (4-bit) -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>ACC</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="580" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes><entry><string>Label</string><string>ACC_Load</string></entry></elementAttributes>
+      <pos x="540" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>ACC_OUT</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="680" y="280"/>
+    </visualElement>
+    
+    <!-- 5. Output Register (OUTR) and 7-Segment Hex Display -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>OUTR</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="740" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes><entry><string>Label</string><string>OUTR_Load</string></entry></elementAttributes>
+      <pos x="700" y="300"/>
+    </visualElement>
+    
+    <visualElement>
+      <elementName>Seven-Seg-Hex</elementName>
+      <elementAttributes/>
+      <pos x="820" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>DISPLAY_HEX</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="860" y="280"/>
+    </visualElement>
+  </visualElements>
+  <wires>
+    <!-- Clock distribution -->
+    <wire><p1 x="100" y="160"/><p2 x="180" y="160"/></wire>
+    <wire><p1 x="180" y="160"/><p2 x="200" y="160"/></wire>
+    <wire><p1 x="180" y="160"/><p2 x="180" y="280"/></wire>
+    <wire><p1 x="180" y="280"/><p2 x="560" y="280"/></wire>
+    <wire><p1 x="560" y="280"/><p2 x="580" y="280"/></wire>
+    <wire><p1 x="560" y="280"/><p2 x="720" y="280"/></wire>
+    <wire><p1 x="720" y="280"/><p2 x="740" y="280"/></wire>
+    
+    <!-- PC wiring -->
+    <wire><p1 x="160" y="140"/><p2 x="200" y="140"/></wire>
+    <wire><p1 x="160" y="180"/><p2 x="200" y="180"/></wire>
+    <wire><p1 x="260" y="140"/><p2 x="300" y="140"/></wire>
+    
+    <!-- Distribute Operand B -->
+    <wire><p1 x="160" y="260"/><p2 x="320" y="260"/></wire>
+    <wire><p1 x="320" y="260"/><p2 x="360" y="260"/></wire>
+    <wire><p1 x="320" y="260"/><p2 x="320" y="340"/></wire>
+    <wire><p1 x="320" y="340"/><p2 x="360" y="340"/></wire>
+    
+    <!-- Accumulator feedback to ALU input A -->
+    <wire><p1 x="640" y="280"/><p2 x="660" y="280"/></wire>
+    <wire><p1 x="660" y="280"/><p2 x="680" y="280"/></wire>
+    <wire><p1 x="660" y="280"/><p2 x="660" y="420"/></wire>
+    <wire><p1 x="280" y="420"/><p2 x="660" y="420"/></wire>
+    <wire><p1 x="280" y="240"/><p2 x="280" y="420"/></wire>
+    <wire><p1 x="280" y="240"/><p2 x="360" y="240"/></wire>
+    <wire><p1 x="280" y="320"/><p2 x="280" y="420"/></wire>
+    <wire><p1 x="280" y="320"/><p2 x="360" y="320"/></wire>
+    
+    <!-- ALU to Multiplexer -->
+    <wire><p1 x="420" y="240"/><p2 x="450" y="240"/></wire>
+    <wire><p1 x="450" y="240"/><p2 x="450" y="260"/></wire>
+    <wire><p1 x="450" y="260"/><p2 x="480" y="260"/></wire>
+    
+    <wire><p1 x="420" y="340"/><p2 x="450" y="340"/></wire>
+    <wire><p1 x="450" y="300"/><p2 x="450" y="340"/></wire>
+    <wire><p1 x="450" y="300"/><p2 x="480" y="300"/></wire>
+    
+    <wire><p1 x="480" y="380"/><p2 x="500" y="380"/></wire>
+    <wire><p1 x="500" y="300"/><p2 x="500" y="380"/></wire>
+    
+    <!-- Mux to Accumulator -->
+    <wire><p1 x="520" y="280"/><p2 x="580" y="260"/></wire>
+    <wire><p1 x="540" y="300"/><p2 x="580" y="300"/></wire>
+    
+    <!-- Accumulator to OUTR -->
+    <wire><p1 x="660" y="280"/><p2 x="740" y="260"/></wire>
+    <wire><p1 x="700" y="300"/><p2 x="740" y="300"/></wire>
+    
+    <!-- OUTR to Display -->
+    <wire><p1 x="800" y="280"/><p2 x="840" y="280"/></wire>
+    <wire><p1 x="840" y="280"/><p2 x="860" y="280"/></wire>
+    <wire><p1 x="840" y="100"/><p2 x="840" y="280"/></wire>
+    <wire><p1 x="840" y="100"/><p2 x="860" y="100"/></wire>
+  </wires>
+</circuit>

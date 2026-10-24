@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>1</version>
+  <attributes/>
+  <visualElements>
+    <!-- ADDRESS BUS SUBSYSTEM -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>PC_Addr</string></entry>
+        <entry><string>Bits</string><int>2</int></entry>
+        <entry><string>Default</string><int>0</int></entry>
+      </elementAttributes>
+      <pos x="100" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>MAR_Addr</string></entry>
+        <entry><string>Bits</string><int>2</int></entry>
+        <entry><string>Default</string><int>2</int></entry>
+      </elementAttributes>
+      <pos x="100" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>Addr_Sel_MAR1_PC0</string></entry>
+      </elementAttributes>
+      <pos x="100" y="200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Multiplexer</elementName>
+      <elementAttributes>
+        <entry><string>Bits</string><int>2</int></entry>
+      </elementAttributes>
+      <pos x="200" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>ADDR_BUS</string></entry>
+        <entry><string>Bits</string><int>2</int></entry>
+      </elementAttributes>
+      <pos x="320" y="100"/>
+    </visualElement>
+
+    <!-- CONTROL BUS SUBSYSTEM -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>MEMR_Read</string></entry>
+      </elementAttributes>
+      <pos x="100" y="280"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>MEMW_Write</string></entry>
+      </elementAttributes>
+      <pos x="100" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Clock</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>SYS_CLK</string></entry>
+      </elementAttributes>
+      <pos x="100" y="400"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>CTRL_MEMR</string></entry>
+      </elementAttributes>
+      <pos x="260" y="280"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>CTRL_MEMW</string></entry>
+      </elementAttributes>
+      <pos x="260" y="340"/>
+    </visualElement>
+
+    <!-- CPU WRITE DATA INPUT -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>CPU_Data_Out</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+        <entry><string>Default</string><int>7</int></entry>
+      </elementAttributes>
+      <pos x="100" y="480"/>
+    </visualElement>
+
+    <!-- MEMORY SUBSYSTEM: 4 REGISTERS -->
+    <!-- Loc 0 -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>RAM_Loc0</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="480" y="80"/>
+    </visualElement>
+    <!-- Loc 1 -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>RAM_Loc1</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="480" y="180"/>
+    </visualElement>
+    <!-- Loc 2 -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>RAM_Loc2</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="480" y="280"/>
+    </visualElement>
+    <!-- Loc 3 -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>RAM_Loc3</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="480" y="380"/>
+    </visualElement>
+
+    <!-- MEMORY WRITE DECODER (1-to-4 DEMUX) -->
+    <visualElement>
+      <elementName>Demultiplexer</elementName>
+      <elementAttributes>
+        <entry><string>Selector Bits</string><int>2</int></entry>
+      </elementAttributes>
+      <pos x="360" y="320"/>
+    </visualElement>
+
+    <!-- MEMORY READ MULTIPLEXER (4-to-1 MUX) -->
+    <visualElement>
+      <elementName>Multiplexer</elementName>
+      <elementAttributes>
+        <entry><string>Bits</string><int>4</int></entry>
+        <entry><string>Selector Bits</string><int>2</int></entry>
+      </elementAttributes>
+      <pos x="640" y="140"/>
+    </visualElement>
+
+    <!-- BI-DIRECTIONAL DATA BUS ARBITRATION MULTIPLEXER -->
+    <!-- Sel = MEMW_Write: 0 = Read from RAM, 1 = Write from CPU -->
+    <visualElement>
+      <elementName>Multiplexer</elementName>
+      <elementAttributes>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="760" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>DATA_BUS</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="860" y="200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Seven-Seg-Hex</elementName>
+      <elementAttributes/>
+      <pos x="840" y="40"/>
+    </visualElement>
+
+    <!-- CPU MDR (MEMORY DATA REGISTER) -->
+    <visualElement>
+      <elementName>Register</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>MDR</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="860" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>MDR_VAL</string></entry>
+        <entry><string>Bits</string><int>4</int></entry>
+      </elementAttributes>
+      <pos x="960" y="320"/>
+    </visualElement>
+  </visualElements>
+
+  <wires>
+    <!-- Address Bus Selection -->
+    <wire><p1 x="100" y="80"/><p2 x="200" y="80"/></wire>
+    <wire><p1 x="100" y="140"/><p2 x="180" y="140"/></wire>
+    <wire><p1 x="180" y="120"/><p2 x="200" y="120"/></wire>
+    <wire><p1 x="100" y="200"/><p2 x="220" y="200"/></wire>
+    <wire><p1 x="220" y="120"/><p2 x="220" y="200"/></wire>
+
+    <wire><p1 x="240" y="100"/><p2 x="280" y="100"/></wire>
+    <wire><p1 x="280" y="100"/><p2 x="320" y="100"/></wire>
+    <!-- ADDR_BUS distribution to Read MUX and Write DEMUX -->
+    <wire><p1 x="280" y="100"/><p2 x="280" y="440"/></wire>
+    <wire><p1 x="280" y="440"/><p2 x="380" y="440"/></wire>
+    <wire><p1 x="380" y="400"/><p2 x="380" y="440"/></wire>
+    <wire><p1 x="280" y="440"/><p2 x="660" y="440"/></wire>
+    <wire><p1 x="660" y="220"/><p2 x="660" y="440"/></wire>
+
+    <!-- Control Lines -->
+    <wire><p1 x="100" y="280"/><p2 x="160" y="280"/></wire>
+    <wire><p1 x="160" y="280"/><p2 x="260" y="280"/></wire>
+    <!-- MEMR enables MDR load -->
+    <wire><p1 x="160" y="280"/><p2 x="160" y="340"/></wire>
+    <wire><p1 x="160" y="340"/><p2 x="840" y="340"/></wire>
+    <wire><p1 x="840" y="340"/><p2 x="860" y="340"/></wire>
+
+    <!-- MEMW input to Demux -->
+    <wire><p1 x="100" y="340"/><p2 x="200" y="340"/></wire>
+    <wire><p1 x="200" y="340"/><p2 x="260" y="340"/></wire>
+    <wire><p1 x="200" y="340"/><p2 x="200" y="360"/></wire>
+    <wire><p1 x="200" y="360"/><p2 x="360" y="360"/></wire>
+    <!-- MEMW selects Data Bus Mux -->
+    <wire><p1 x="200" y="340"/><p2 x="200" y="260"/></wire>
+    <wire><p1 x="200" y="260"/><p2 x="780" y="260"/></wire>
+    <wire><p1 x="780" y="220"/><p2 x="780" y="260"/></wire>
+
+    <!-- Clock Distribution to RAM registers and MDR -->
+    <wire><p1 x="100" y="400"/><p2 x="440" y="400"/></wire>
+    <wire><p1 x="440" y="100"/><p2 x="440" y="200"/></wire>
+    <wire><p1 x="440" y="200"/><p2 x="440" y="300"/></wire>
+    <wire><p1 x="440" y="300"/><p2 x="440" y="400"/></wire>
+    <wire><p1 x="440" y="100"/><p2 x="480" y="100"/></wire>
+    <wire><p1 x="440" y="200"/><p2 x="480" y="200"/></wire>
+    <wire><p1 x="440" y="300"/><p2 x="480" y="300"/></wire>
+    <wire><p1 x="440" y="400"/><p2 x="480" y="400"/></wire>
+    <wire><p1 x="440" y="400"/><p2 x="820" y="400"/></wire>
+    <wire><p1 x="820" y="320"/><p2 x="820" y="400"/></wire>
+    <wire><p1 x="820" y="320"/><p2 x="860" y="320"/></wire>
+
+    <!-- Demux outputs to Register Enable lines -->
+    <wire><p1 x="400" y="320"/><p2 x="420" y="320"/></wire>
+    <wire><p1 x="420" y="120"/><p2 x="480" y="120"/></wire>
+    <wire><p1 x="420" y="120"/><p2 x="420" y="320"/></wire>
+
+    <wire><p1 x="400" y="340"/><p2 x="430" y="340"/></wire>
+    <wire><p1 x="430" y="220"/><p2 x="480" y="220"/></wire>
+    <wire><p1 x="430" y="220"/><p2 x="430" y="340"/></wire>
+
+    <wire><p1 x="400" y="360"/><p2 x="450" y="360"/></wire>
+    <wire><p1 x="450" y="320"/><p2 x="480" y="320"/></wire>
+    <wire><p1 x="450" y="320"/><p2 x="450" y="360"/></wire>
+
+    <wire><p1 x="400" y="380"/><p2 x="460" y="380"/></wire>
+    <wire><p1 x="460" y="420"/><p2 x="480" y="420"/></wire>
+    <wire><p1 x="460" y="380"/><p2 x="460" y="420"/></wire>
+
+    <!-- RAM outputs to Read MUX -->
+    <wire><p1 x="540" y="100"/><p2 x="600" y="100"/></wire>
+    <wire><p1 x="600" y="100"/><p2 x="600" y="140"/></wire>
+    <wire><p1 x="600" y="140"/><p2 x="640" y="140"/></wire>
+
+    <wire><p1 x="540" y="200"/><p2 x="590" y="200"/></wire>
+    <wire><p1 x="590" y="160"/><p2 x="640" y="160"/></wire>
+    <wire><p1 x="590" y="160"/><p2 x="590" y="200"/></wire>
+
+    <wire><p1 x="540" y="300"/><p2 x="590" y="300"/></wire>
+    <wire><p1 x="590" y="180"/><p2 x="640" y="180"/></wire>
+    <wire><p1 x="590" y="180"/><p2 x="590" y="300"/></wire>
+
+    <wire><p1 x="540" y="400"/><p2 x="610" y="400"/></wire>
+    <wire><p1 x="610" y="200"/><p2 x="640" y="200"/></wire>
+    <wire><p1 x="610" y="200"/><p2 x="610" y="400"/></wire>
+
+    <!-- Read MUX output to Data Bus Arbiter Mux input 0 -->
+    <wire><p1 x="680" y="180"/><p2 x="760" y="180"/></wire>
+
+    <!-- CPU Data Out to Data Bus Arbiter Mux input 1 -->
+    <wire><p1 x="100" y="480"/><p2 x="720" y="480"/></wire>
+    <wire><p1 x="720" y="200"/><p2 x="760" y="200"/></wire>
+    <wire><p1 x="720" y="200"/><p2 x="720" y="480"/></wire>
+
+    <!-- Data Bus Arbiter output to DATA_BUS and Feedback to RAM inputs -->
+    <wire><p1 x="800" y="200"/><p2 x="820" y="200"/></wire>
+    <wire><p1 x="820" y="200"/><p2 x="860" y="200"/></wire>
+    <!-- Seven Segment display -->
+    <wire><p1 x="820" y="40"/><p2 x="820" y="200"/></wire>
+    <wire><p1 x="820" y="40"/><p2 x="880" y="40"/></wire>
+
+    <!-- Data Bus to MDR input -->
+    <wire><p1 x="820" y="200"/><p2 x="820" y="300"/></wire>
+    <wire><p1 x="820" y="300"/><p2 x="860" y="300"/></wire>
+
+    <!-- Data Bus feedback to RAM D inputs -->
+    <wire><p1 x="820" y="200"/><p2 x="820" y="20"/></wire>
+    <wire><p1 x="460" y="20"/><p2 x="820" y="20"/></wire>
+    <wire><p1 x="460" y="20"/><p2 x="460" y="380"/></wire>
+    <wire><p1 x="460" y="80"/><p2 x="480" y="80"/></wire>
+    <wire><p1 x="460" y="180"/><p2 x="480" y="180"/></wire>
+    <wire><p1 x="460" y="280"/><p2 x="480" y="280"/></wire>
+    <wire><p1 x="460" y="380"/><p2 x="480" y="380"/></wire>
+
+    <!-- MDR output -->
+    <wire><p1 x="920" y="320"/><p2 x="960" y="320"/></wire>
+  </wires>
+</circuit>

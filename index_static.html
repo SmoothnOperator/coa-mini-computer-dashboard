@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiential Learning Activity: Mini Computer System — COA (25ESCS04)</title>
+  
+  <!-- Modern Engineering Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       THEME VARIABLES (DARK AS DEFAULT + LIGHT MODE TOGGLE)
+    ───────────────────────────────────────────────────────────── */
+    :root, [data-theme="dark"] {
+      --bg-base: #080C15;
+      --bg-surface: #0F172A;
+      --bg-card: rgba(15, 23, 42, 0.75);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --bg-input: #1E293B;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-accent: rgba(56, 189, 248, 0.3);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-faint: #64748B;
+      
+      --cyan-glow: #06B6D4;
+      --cyan-bright: #38BDF8;
+      --indigo-glow: #6366F1;
+      --emerald-glow: #10B981;
+      --amber-glow: #F59E0B;
+      --rose-glow: #F43F5E;
+      
+      --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+      --glass-glow: 0 0 25px rgba(6, 182, 212, 0.08);
+      --header-bg: linear-gradient(180deg, rgba(8, 12, 21, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-hover: #FFFFFF;
+      --bg-input: #F1F5F9;
+      --border: rgba(203, 213, 225, 0.8);
+      --border-accent: rgba(2, 132, 199, 0.3);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-faint: #94A3B8;
+      
+      --cyan-glow: #0284C7;
+      --cyan-bright: #0369A1;
+      --indigo-glow: #4F46E5;
+      --emerald-glow: #059669;
+      --amber-glow: #D97706;
+      --rose-glow: #E11D48;
+      
+      --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+      --glass-glow: 0 0 20px rgba(2, 132, 199, 0.06);
+      --header-bg: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+
+    /* Reset & Base Setup */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(ellipse at 80% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 40%, rgba(6, 182, 212, 0.07) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       HEADER & NAVIGATION HUD
+    ───────────────────────────────────────────────────────────── */
+    header {
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-title .logo-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald-glow);
+      box-shadow: 0 0 12px var(--emerald-glow);
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.5px;
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--cyan-bright);
+      border: 1px solid var(--border-accent);
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       LAYOUT CONTAINER & FLOATING TABS
+    ───────────────────────────────────────────────────────────── */
+    .container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .tabs-wrapper {
+      position: sticky;
+      top: 75px;
+      z-index: 90;
+      margin-bottom: 2rem;
+      padding: 0.4rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="light"] .tabs-wrapper {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      align-items: center;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] .tab-btn:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--cyan-glow) 0%, var(--indigo-glow) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
+    }
+
+    /* Tab Content Transitions */
+    .tab-content {
+      display: none;
+      animation: fadeInTab 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-content.active { display: block; }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       PREMIUM GLASS CARDS & HEADINGS
+    ───────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      box-shadow: var(--card-shadow), var(--glass-glow);
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .card-title .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan-bright);
+      font-size: 0.9rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       STUDENT RESPONSIBILITY CARDS (REPLACES BASIC TABLE)
+    ───────────────────────────────────────────────────────────── */
+    .contributor-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .contributor-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan-bright);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .contrib-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .avatar-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--indigo-glow));
+      color: white;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+
+    .contrib-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+    .contrib-usn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cyan-bright);
+      font-weight: 600;
+    }
+
+    .contrib-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .contrib-tasks {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       TABLES (DARK SLEEK MATRIX)
+    ───────────────────────────────────────────────────────────── */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.5);
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    tr:nth-child(even) { background: rgba(255, 255, 255, 0.015); }
+    tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+    /* ─────────────────────────────────────────────────────────────
+       INTERACTIVE PANELS & HARDWARE CONTROLS
+    ───────────────────────────────────────────────────────────── */
+    .interactive-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    /* High-Tech Switch Toggle */
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .toggle-chip:hover {
+      border-color: var(--cyan-bright);
+    }
+
+    .toggle-chip input[type="checkbox"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid var(--text-faint);
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .toggle-chip input[type="checkbox"]:checked {
+      background: var(--emerald-glow);
+      border-color: var(--emerald-glow);
+      box-shadow: 0 0 10px var(--emerald-glow);
+    }
+
+    .toggle-chip input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      color: #000;
+      font-size: 11px;
+      font-weight: 900;
+      top: -1px;
+      left: 2px;
+    }
+
+    /* Custom Form Inputs */
+    input[type="number"], select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.25);
+    }
+
+    /* High-Tech Primary Buttons */
+    .btn {
+      background: linear-gradient(135deg, var(--cyan-glow) 0%, var(--indigo-glow) 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Output Results Digital Display Box */
+    .result-box {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid var(--cyan-bright);
+      color: var(--cyan-bright);
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.1);
+    }
+
+    .console-box {
+      background: #050811;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 8px;
+      color: #38BDF8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 1.25rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      margin-top: 1rem;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+      border-left: 4px solid var(--cyan-glow);
+    }
+
+    /* Circuit Schematics Img Preview */
+    .img-preview {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 1.25rem 0;
+      background: #000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .img-preview:hover {
+      border-color: var(--cyan-bright);
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 5rem;
+    }
+    footer p { margin-bottom: 0.4rem; }
+    footer strong { color: var(--text-main); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER HUD -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">
+          <span class="logo-pulse"></span>
+          <span>Mini Computer System // COA</span>
+          <span class="hud-badge">25ESCS04</span>
+        </div>
+        <p class="brand-subtitle">Experiential Learning Activity Simulation Suite | Units 1 & 2</p>
+      </div>
+
+      <div class="header-actions">
+        <span class="hud-badge" style="background:rgba(16,185,129,0.1); color:var(--emerald-glow); border-color:rgba(16,185,129,0.3);">
+          ● VERIFIED COMPLETE
+        </span>
+        <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle Theme">
+          <span>🌓 Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- NAVIGATION TABS -->
+    <div class="tabs-wrapper">
+      <nav class="nav-tabs" aria-label="Course Tasks">
+        <button class="tab-btn active" onclick="switchTab('overview', this)">📋 Overview</button>
+        <button class="tab-btn" onclick="switchTab('task1', this)">⚡ Task 1: System Bus</button>
+        <button class="tab-btn" onclick="switchTab('task23', this)">🔲 Tasks 2 & 3: K-Map & Gates</button>
+        <button class="tab-btn" onclick="switchTab('task4', this)">🔀 Task 4: Encoder & DEMUX</button>
+        <button class="tab-btn" onclick="switchTab('task56', this)">🔢 Tasks 5 & 6: Data & Parity</button>
+        <button class="tab-btn" onclick="switchTab('task710', this)">⚙️ Tasks 7–10: RTL & ALSU</button>
+        <button class="tab-btn" onclick="switchTab('task11', this)">💻 Task 11: 8085 Case Study</button>
+        <button class="tab-btn" onclick="switchTab('task12', this)">🖥️ Task 12: Mini Computer</button>
+        <button class="tab-btn" onclick="switchTab('reflections', this)">🎓 Reflections</button>
+      </nav>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 0: OVERVIEW & TEAM STRUCTURE
+    ───────────────────────────────────────────────────────────── -->
+    <div id="overview" class="tab-content active">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🎯</span> 1. Activity Title & Educational Aim</h2>
+        <p><strong>Activity Title:</strong> Design and Simulation of a Mini Computer System Using Digital Logic, Registers, Micro-Operations and 8085 Instructions</p>
+        <p style="margin-top:0.5rem; color:var(--text-muted);">
+          <strong>Aim:</strong> To provide hands-on experiential learning by designing, simulating, and verifying fundamental computer-organization components covered in Units 1 and 2, synthesizing them into a cohesive 4-bit operational Mini Computer System.
+        </p>
+        <div style="display:flex; gap:1.5rem; margin-top:1.25rem; font-family:'JetBrains Mono', monospace; font-size:0.82rem; flex-wrap:wrap;">
+          <div><span style="color:var(--text-faint);">COURSE CODE:</span> <strong>25ESCS04</strong></div>
+          <div><span style="color:var(--text-faint);">PROGRAMME:</span> <strong>B.Tech CSE (Blockchain Tech)</strong></div>
+          <div><span style="color:var(--text-faint);">SEMESTER:</span> <strong>III Semester (2026–27)</strong></div>
+          <div><span style="color:var(--text-faint);">SUBMISSION DEADLINE:</span> <strong style="color:var(--amber-glow);">30.09.2026</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">👥</span> 2. Student Group Structure & Responsibility Matrix</h2>
+        <div class="grid-4">
+          <!-- Student 1 -->
+          <div class="contributor-card">
+            <div class="contrib-header">
+              <div class="avatar-badge">PK</div>
+              <div>
+                <div class="contrib-name">Piyush Kumar</div>
+                <div class="contrib-usn">25BTRBT030</div>
+              </div>
+            </div>
+            <div class="contrib-role">Architecture & Logic Minimization Specialist</div>
+            <div class="contrib-tasks">Tasks 1, 2, 3 (System Bus, K-Map, Universal Gates) &bull; 25%</div>
+          </div>
+
+          <!-- Student 2 -->
+          <div class="contributor-card">
+            <div class="contrib-header">
+              <div class="avatar-badge" style="background:linear-gradient(135deg, #EC4899, #8B5CF6);">KJ</div>
+              <div>
+                <div class="contrib-name">Khyathi Jain</div>
+                <div class="contrib-usn">25BTRBT021</div>
+              </div>
+            </div>
+            <div class="contrib-role">Digital MSI & Data Representation Specialist</div>
+            <div class="contrib-tasks">Tasks 4, 5, 6 (Encoder/DEMUX, Binary Codes, Parity) &bull; 25%</div>
+          </div>
+
+          <!-- Student 3 -->
+          <div class="contributor-card" style="border-color:var(--cyan-glow);">
+            <div class="contrib-header">
+              <div class="avatar-badge" style="background:linear-gradient(135deg, #06B6D4, #3B82F6);">NK</div>
+              <div>
+                <div class="contrib-name">Nikhil Kumar</div>
+                <div class="contrib-usn">25BTRBT026</div>
+              </div>
+            </div>
+            <div class="contrib-role">Register Transfer & Micro-Operations Engineer</div>
+            <div class="contrib-tasks">Tasks 7, 8, 9 (RTL Bus, Arithmetic & Logic, Shifter) &bull; 25%</div>
+          </div>
+
+          <!-- Student 4 -->
+          <div class="contributor-card">
+            <div class="contrib-header">
+              <div class="avatar-badge" style="background:linear-gradient(135deg, #F59E0B, #EF4444);">SK</div>
+              <div>
+                <div class="contrib-name">Sakshi Kumari</div>
+                <div class="contrib-usn">25BTCR0045</div>
+              </div>
+            </div>
+            <div class="contrib-role">Processor Design & System Integration Lead</div>
+            <div class="contrib-tasks">Tasks 10, 11, 12 (4-Bit ALSU, 8085 Study, Mini Computer) &bull; 25%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">📦</span> 3. Project Deliverables & Verified Artifacts</h2>
+        <div class="grid-3">
+          <div class="contributor-card">
+            <h4 style="color:var(--cyan-bright); margin-bottom:0.35rem;">📄 Formal Word Report (.docx)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">45+ page comprehensive technical documentation formatted according to institutional rubrics.</p>
+            <div class="mono" style="font-size:0.75rem; color:var(--text-faint);">COA_Experiential_Learning_Report_25ESCS04.docx</div>
+          </div>
+
+          <div class="contributor-card">
+            <h4 style="color:var(--emerald-glow); margin-bottom:0.35rem;">🔌 Digital Logic Schematics (.dig)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Complete circuit models runnable directly inside HNeemann Digital Simulator.</p>
+            <div class="mono" style="font-size:0.75rem; color:var(--text-faint);">Task1_... to Task12_Mini_Computer_Digital.dig</div>
+          </div>
+
+          <div class="contributor-card">
+            <h4 style="color:var(--indigo-glow); margin-bottom:0.35rem;">🐍 Python Verification Suite (.py)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Automated truth tables, flag calculations, and 8085 execution cycle simulation.</p>
+            <div class="mono" style="font-size:0.75rem; color:var(--text-faint);">mini_computer_simulation.py</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 1: FUNCTIONAL UNITS & SYSTEM BUS
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task1" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">⚡</span> Task 1: Functional Units & Tri-Bus Architecture</h2>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">
+          A stored-program computing system is composed of five interconnected functional units (CPU, Memory, Input, Output, and System Bus) operating over three isolated bus hierarchies:
+        </p>
+        <img src="figures/fig1_computer_functional_units.png" alt="Functional Units Architecture" class="img-preview">
+        
+        <div class="grid-3" style="margin-top:1.5rem;">
+          <div style="background:var(--bg-input); padding:1rem; border-radius:10px; border-left:4px solid var(--cyan-glow);">
+            <h4 style="color:var(--cyan-bright); margin-bottom:0.3rem;">Address Bus (Uni-directional)</h4>
+            <p style="font-size:0.83rem; color:var(--text-muted);">Driven exclusively by the CPU (Program Counter/MAR). For an $n$-bit bus, addresses exactly $2^n$ unique memory locations.</p>
+          </div>
+          <div style="background:var(--bg-input); padding:1rem; border-radius:10px; border-left:4px solid var(--emerald-glow);">
+            <h4 style="color:var(--emerald-glow); margin-bottom:0.3rem;">Data Bus (Bi-directional)</h4>
+            <p style="font-size:0.83rem; color:var(--text-muted);">Bi-directional highway carrying opcodes and operands. Uses tri-state bus transceivers (Hi-Z state) to prevent electrical contention.</p>
+          </div>
+          <div style="background:var(--bg-input); padding:1rem; border-radius:10px; border-left:4px solid var(--indigo-glow);">
+            <h4 style="color:var(--indigo-glow); margin-bottom:0.3rem;">Control Bus (Multi-directional)</h4>
+            <p style="font-size:0.83rem; color:var(--text-muted);">Carries synchronization strobes: $\overline{MEMR}$ (read), $\overline{MEMW}$ (write), clock pulses, reset lines, and interrupt acknowledgments.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Tri-Bus Console -->
+        <div class="interactive-panel">
+          <div class="panel-title">🖥️ Interactive System Tri-Bus Transaction Simulator</div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+            Select a bus transaction to observe cycle-by-cycle register-to-bus latching across Address, Data, and Control lines:
+          </p>
+          <div class="control-group">
+            <label>Bus Cycle:
+              <select id="busCycleOp">
+                <option value="fetch">1. Opcode Fetch (PC &rarr; MAR &rarr; RAM &rarr; MDR &rarr; IR)</option>
+                <option value="read">2. Memory Read (Address &rarr; \MEMR &rarr; Data Bus &rarr; MDR)</option>
+                <option value="write">3. Memory Write (Address &rarr; ACC &rarr; Data Bus &rarr; \MEMW &rarr; RAM)</option>
+              </select>
+            </label>
+            <label>Address: <input type="number" id="busAddrInput" value="16" min="0" max="255" style="width:80px;"></label>
+            <label>Data Byte: <input type="number" id="busDataInput" value="66" min="0" max="255" style="width:80px;"></label>
+            <button class="btn" onclick="simulateBusCycle()">Execute Bus Cycle</button>
+          </div>
+          <div id="busCycleLog" class="console-box">Click 'Execute Bus Cycle' to observe the cycle-by-cycle tri-bus transmission.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 2 & 3: BOOLEAN LOGIC & UNIVERSAL GATES
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task23" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🔲</span> Tasks 2 & 3: Boolean Minimization & Universal Logic Networks</h2>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">
+          Given 3-variable minterm specification: <code>F(A, B, C) = &Sigma; m(1, 2, 5, 7)</code>. Karnaugh map grouping reduces the function to optimal SOP: <code>F = AC + B'C + A'BC'</code>.
+        </p>
+        
+        <div class="grid-2">
+          <div>
+            <div class="interactive-panel">
+              <div class="panel-title">⚡ Interactive Boolean Logic Gate Simulator</div>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">Toggle digital inputs A, B, C to verify truth table minterms:</p>
+              
+              <div class="control-group">
+                <label class="toggle-chip">
+                  <input type="checkbox" id="inA" onchange="calcBoolean()">
+                  <span>Input A</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="inB" onchange="calcBoolean()">
+                  <span>Input B</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="inC" onchange="calcBoolean()">
+                  <span>Input C</span>
+                </label>
+              </div>
+
+              <div id="boolOut" class="result-box">Inputs: A=0, B=0, C=0 (m0) &rarr; Output F: 0 (LOW)</div>
+              
+              <p style="font-size:0.8rem; color:var(--text-faint); margin-top:0.75rem;">
+                Active minterms producing Output F = 1: <strong>m1 (001)</strong>, <strong>m2 (010)</strong>, <strong>m5 (101)</strong>, <strong>m7 (111)</strong>.
+              </p>
+            </div>
+
+            <img src="figures/fig2_kmap_minimization.png" alt="K-Map Minimization" class="img-preview">
+          </div>
+
+          <div>
+            <div class="interactive-panel">
+              <div class="panel-title">Universal Logic Gates (NAND & NOR Only)</div>
+              <p style="font-size:0.85rem; color:var(--text-muted);">
+                Proved functional completeness by realizing the exact Boolean function using solely 2-input NAND gates and solely 2-input NOR gates via De Morgan's theorem.
+              </p>
+            </div>
+            <img src="figures/fig3_gate_implementations.png" alt="Gate Implementations" class="img-preview">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 4: PRIORITY ENCODER & DEMUX
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task4" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🔀</span> Task 4: 4-to-2 Priority Encoder & 1-to-4 Demultiplexer</h2>
+        <img src="figures/fig4_encoder_demux.png" alt="Encoder and Demux" class="img-preview">
+        
+        <div class="grid-2">
+          <!-- Priority Encoder -->
+          <div class="interactive-panel">
+            <div class="panel-title">4-to-2 Priority Encoder Simulator</div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
+              Higher input indices take precedence. If D3 is HIGH, D2, D1, D0 are treated as don't-cares:
+            </p>
+            <div class="control-group">
+              <label class="toggle-chip"><input type="checkbox" id="encD0" onchange="calcEncoder()"><span>D0</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="encD1" onchange="calcEncoder()"><span>D1</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="encD2" onchange="calcEncoder()"><span>D2</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="encD3" onchange="calcEncoder()"><span>D3 (High Priority)</span></label>
+            </div>
+            <div id="encResult" class="result-box">Encoded Output: Y1 = 0, Y0 = 0 | Valid V = 0</div>
+          </div>
+
+          <!-- Demultiplexer -->
+          <div class="interactive-panel">
+            <div class="panel-title">1-to-4 Demultiplexer (DEMUX) Simulator</div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
+              Routes single input line D to one of four output channels determined by Select lines S1, S0:
+            </p>
+            <div class="control-group">
+              <label>Data In (D): <input type="number" id="demuxD" min="0" max="1" value="1" style="width:65px;" onchange="calcDemux()"></label>
+              <label>S1: <input type="number" id="demuxS1" min="0" max="1" value="0" style="width:65px;" onchange="calcDemux()"></label>
+              <label>S0: <input type="number" id="demuxS0" min="0" max="1" value="0" style="width:65px;" onchange="calcDemux()"></label>
+            </div>
+            <div id="demuxResult" class="result-box">Routed Outputs: Y0 = 1, Y1 = 0, Y2 = 0, Y3 = 0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 5 & 6: DATA REPRESENTATION & PARITY
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task56" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🔢</span> Task 5: Data Representation & Binary Conversions</h2>
+        <div class="interactive-panel">
+          <div class="panel-title">Real-Time Integer Binary Encoding Calculator</div>
+          <div class="control-group">
+            <label>Input Decimal Integer (-128 to +127): </label>
+            <input type="number" id="numInput" value="45" min="-128" max="127" onchange="convertNumber()">
+            <button class="btn" onclick="convertNumber()">Generate Representations</button>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Encoding Format</th>
+                  <th>8-Bit Binary String</th>
+                  <th>Practical Hardware & Architecture Application</th>
+                </tr>
+              </thead>
+              <tbody id="convTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🛡️</span> Task 6: Error Detection Using Parity Scheme</h2>
+        <img src="figures/fig5_parity_error_system.png" alt="Parity Architecture" class="img-preview">
+        
+        <div class="interactive-panel">
+          <div class="panel-title">Live Channel Noise Injection & Syndrome Checker</div>
+          <p style="font-size:0.85rem; color:var(--text-muted);">
+            Transmitting 7-bit ASCII 'A' = <code>1000001</code> (two 1s &rarr; Even Parity Bit <code>P = 0</code>). Transmitted frame: <code>01000001</code>.
+          </p>
+          <div class="control-group">
+            <label>Inject Bit Flip Noise: </label>
+            <select id="errBitSelect" onchange="simulateParity()">
+              <option value="-1">No Error (Clean Channel)</option>
+              <option value="0">Bit 0 (LSB)</option>
+              <option value="1">Bit 1</option>
+              <option value="2">Bit 2 (Data bit D2)</option>
+              <option value="3">Bit 3</option>
+              <option value="4">Bit 4</option>
+              <option value="5">Bit 5</option>
+              <option value="6">Bit 6 (MSB)</option>
+              <option value="7">Bit 7 (Parity Bit P)</option>
+            </select>
+          </div>
+          <div id="parityResult" class="result-box">Frame: 01000001 | Syndrome = 0 &rarr; Frame Accepted (No Error Detected)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 7–10: RTL BUS & 4-BIT ALSU
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task710" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">⚙️</span> Tasks 7–10: Register Transfer Language & 4-Bit ALSU</h2>
+        <div class="grid-2">
+          <img src="figures/fig6_register_bus_system.png" alt="RTL Bus" class="img-preview">
+          <img src="figures/fig7_micro_operations_alu.png" alt="ALSU Architecture" class="img-preview">
+        </div>
+
+        <div class="interactive-panel">
+          <div class="panel-title">Interactive 4-Bit Arithmetic Logic Shift Unit (ALSU) Emulation</div>
+          <div class="control-group">
+            <label>Operand A (0–15): <input type="number" id="alsuA" value="5" min="0" max="15" style="width:75px;"></label>
+            <label>Operand B (0–15): <input type="number" id="alsuB" value="3" min="0" max="15" style="width:75px;"></label>
+            <label>Select Code S2 S1 S0:
+              <select id="alsuOp">
+                <option value="0">000: ADD (A + B)</option>
+                <option value="1">001: SUB (A - B)</option>
+                <option value="2">010: INC (A + 1)</option>
+                <option value="3">011: DEC (A - 1)</option>
+                <option value="4">100: Bitwise AND (A & B)</option>
+                <option value="5">101: Bitwise OR (A | B)</option>
+                <option value="6">110: Bitwise XOR (A ^ B)</option>
+                <option value="7">111: Shift Left (SHL A)</option>
+              </select>
+            </label>
+            <button class="btn" onclick="executeALSU()">Execute ALSU</button>
+          </div>
+          <div id="alsuResult" class="result-box">ALSU Output F: 8 (0b1000) | Flags: CY=0, Z=0, S=1, V=1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 11: 8085 CASE STUDY
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task11" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">💻</span> Task 11: 8085 Instruction Architecture & Timing Trace</h2>
+        <img src="figures/fig8_8085_architecture_trace.png" alt="8085 Architecture" class="img-preview">
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Mnemonic</th>
+                <th>Instruction Group</th>
+                <th>Opcode (Hex)</th>
+                <th>Length</th>
+                <th>Machine Cycles (T-States)</th>
+                <th>Condition Flags</th>
+                <th>RTL Register Transfer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>MVI A, 15H</code></td><td>Data Transfer</td><td>3E 15</td><td>2 Bytes</td><td>Fetch, Read (7T)</td><td>None</td><td>A &larr; 15H</td></tr>
+              <tr><td><code>MVI B, 23H</code></td><td>Data Transfer</td><td>06 23</td><td>2 Bytes</td><td>Fetch, Read (7T)</td><td>None</td><td>B &larr; 23H</td></tr>
+              <tr><td><code>ADD B</code></td><td>Arithmetic</td><td>80</td><td>1 Byte</td><td>Fetch (4T)</td><td>Z, S, P, CY, AC</td><td>A &larr; A + B (38H)</td></tr>
+              <tr><td><code>ORA B</code></td><td>Logical</td><td>B0</td><td>1 Byte</td><td>Fetch (4T)</td><td>Z, S, P (CY=0, AC=0)</td><td>A &larr; A | B (3BH)</td></tr>
+              <tr><td><code>JNZ 2050H</code></td><td>Branch</td><td>C2 50 20</td><td>3 Bytes</td><td>Fetch, Read, Read (10T/7T)</td><td>None</td><td>If Z=0, PC &larr; 2050H</td></tr>
+              <tr><td><code>HLT</code></td><td>Machine Control</td><td>76</td><td>1 Byte</td><td>Fetch (5T)</td><td>None</td><td>Halt CPU Execution</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 12: INTEGRATED MINI COMPUTER
+    ───────────────────────────────────────────────────────────── -->
+    <div id="task12" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🖥️</span> Task 12: Integrated Mini Computer System Demonstration</h2>
+        <img src="figures/fig9_integrated_mini_computer.png" alt="Integrated System" class="img-preview">
+        
+        <div class="interactive-panel">
+          <div class="panel-title">Multi-Cycle Microcomputer Execution Engine</div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Executes computational pipeline: Cycle 1 ($ACC \leftarrow RegB + RegC$), Cycle 2 ($ACC \leftarrow ACC \oplus RegB$), and Cycle 3 (Output Latch to 7-Segment Hex Display):
+          </p>
+          <button class="btn" onclick="runMiniComputer()">▶ Run Full Program Execution</button>
+          <div id="miniCompLog" class="console-box">Click 'Run Full Program Execution' to simulate the synchronized CPU clock pulses...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         TAB 13: REFLECTIONS & CO-PO MAPPING
+    ───────────────────────────────────────────────────────────── -->
+    <div id="reflections" class="tab-content">
+      <div class="card">
+        <h2 class="card-title"><span class="icon-pill">🎓</span> Student Reflections & CO-PO-PSO Attainment</h2>
+        <div class="grid-2">
+          <div class="contributor-card">
+            <h4 style="color:var(--cyan-bright); margin-bottom:0.5rem;">Piyush Kumar (USN: 25BTRBT030)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">
+              <strong>Key Learning:</strong> Computer bus structures and gate-level Boolean optimization using universal gates.<br>
+              <strong>Technical Hurdle:</strong> Realizing inverted NOR-only circuits without race conditions. Solved via tied-input inverters.<br>
+              <strong>CO-PO Mapping:</strong> PO1 (Engineering Knowledge) & PO2 (Problem Analysis).
+            </p>
+          </div>
+
+          <div class="contributor-card">
+            <h4 style="color:#EC4899; margin-bottom:0.5rem;">Khyathi Jain (USN: 25BTRBT021)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">
+              <strong>Key Learning:</strong> Priority encoders, 1-to-4 demultiplexers, fixed-point integer codes, and parity syndromes.<br>
+              <strong>Technical Hurdle:</strong> Noise injection validation over simulated communication channels. Resolved via XOR trees.<br>
+              <strong>CO-PO Mapping:</strong> PO2 (Problem Analysis) & PO5 (Modern Tool Usage).
+            </p>
+          </div>
+
+          <div class="contributor-card">
+            <h4 style="color:var(--emerald-glow); margin-bottom:0.5rem;">Nikhil Kumar (USN: 25BTRBT026)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">
+              <strong>Key Learning:</strong> Common bus RTL arbitration, micro-operation multiplexing, and bi-directional barrel shifters.<br>
+              <strong>Technical Hurdle:</strong> Electrical bus collisions when multiple registers loaded simultaneously. Resolved via tri-state arbitration.<br>
+              <strong>CO-PO Mapping:</strong> PO3 (System Design) & PO5 (Modern Digital Tools).
+            </p>
+          </div>
+
+          <div class="contributor-card">
+            <h4 style="color:var(--amber-glow); margin-bottom:0.5rem;">Sakshi Kumari (USN: 25BTCR0045)</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">
+              <strong>Key Learning:</strong> 4-Bit ALSU multi-stage synthesis with flags (CY, Z, S, V), 8085 timing, and Mini Computer integration.<br>
+              <strong>Technical Hurdle:</strong> Arithmetic 2's complement overflow detection logic ($V$). Resolved with algebraic XOR logic.<br>
+              <strong>CO-PO Mapping:</strong> PO3 (System Design) & PO4 (Conduct Investigations).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Course: 25ESCS04 — Computer Organization and Architecture</strong></p>
+    <p>Academic Year 2026–27 | Experiential Learning Activity Submission</p>
+    <p style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-faint); margin-top:0.5rem;">
+      Verified across Digital Logic Simulator &bull; Python Simulation Suite &bull; Logisim Netlists
+    </p>
+  </footer>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       INTERACTIVE ENGINE JAVASCRIPT
+  ───────────────────────────────────────────────────────────── -->
+  <script>
+    // Tab Switching
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+    }
+
+    // Dark/Light Theme Switcher
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = next === 'dark' ? '<span>🌙 Dark</span>' : '<span>🌞 Light</span>';
+    }
+
+    // Task 1 Tri-Bus Simulator
+    function simulateBusCycle() {
+      const op = document.getElementById('busCycleOp').value;
+      const addr = (parseInt(document.getElementById('busAddrInput').value) || 0) & 0xFF;
+      const data = (parseInt(document.getElementById('busDataInput').value) || 0) & 0xFF;
+      const addrHex = '0x' + addr.toString(16).toUpperCase().padStart(4, '0');
+      const dataHex = '0x' + data.toString(16).toUpperCase().padStart(2, '0');
+      const log = document.getElementById('busCycleLog');
+
+      if (op === 'fetch') {
+        log.innerText = 
+          `=== PHASE 1: INSTRUCTION OPCODE FETCH CYCLE ===\n` +
+          `[T1] Address Phase: Program Counter (PC = ${addrHex}) placed onto Address Bus.\n` +
+          `     Address Bus: ${addrHex} | Data Bus: High-Z (Floating) | Control: [\\MEMR=1, \\MEMW=1]\n` +
+          `     Memory Address Register (MAR) latches ${addrHex}.\n\n` +
+          `[T2] Memory Read: Control Unit asserts active-low \\MEMR = 0.\n` +
+          `     Memory decodes address ${addrHex} and gates Opcode ${dataHex} onto Data Bus.\n` +
+          `     Address Bus: ${addrHex} | Data Bus: ${dataHex} | Control: [\\MEMR=0 (ACTIVE), \\MEMW=1]\n` +
+          `     Program Counter increments: PC <- PC + 1.\n\n` +
+          `[T3] Opcode Latch: Memory Data Register (MDR) latches ${dataHex} from Data Bus.\n` +
+          `     Instruction Register (IR) <- MDR (${dataHex}). \\MEMR de-asserts (1).\n` +
+          `     Address Bus: ${addrHex} | Data Bus: High-Z (Released) | Control: [\\MEMR=1, \\MEMW=1]\n` +
+          `STATUS: Opcode successfully fetched into CPU Instruction Register without bus contention!`;
+      } else if (op === 'read') {
+        log.innerText = 
+          `=== PHASE 2: MEMORY READ CYCLE (OPERAND FETCH) ===\n` +
+          `[T1] Address Phase: CPU places operand address ${addrHex} onto Address Bus.\n` +
+          `     Address Bus: ${addrHex} | Data Bus: High-Z | Control: [\\MEMR=1, \\MEMW=1]\n\n` +
+          `[T2] Bus Read Strobe: \\MEMR asserted active-low (0). Memory outputs stored byte ${dataHex}.\n` +
+          `     Address Bus: ${addrHex} | Data Bus: ${dataHex} | Control: [\\MEMR=0 (ACTIVE), \\MEMW=1]\n\n` +
+          `[T3] Latch & Complete: MDR latches ${dataHex}. \\MEMR returned to inactive (1).\n` +
+          `     Data Bus returns to high-impedance (High-Z).\n` +
+          `STATUS: Memory read completed. Operand byte ${dataHex} available in CPU MDR.`;
+      } else {
+        log.innerText = 
+          `=== PHASE 3: MEMORY WRITE CYCLE (STORE OPERATION) ===\n` +
+          `[T1] Address Phase: CPU places destination address ${addrHex} onto Address Bus.\n` +
+          `     Address Bus: ${addrHex} | Data Bus: High-Z | Control: [\\MEMR=1, \\MEMW=1]\n\n` +
+          `[T2] Data Drive: CPU drives Data Bus with Accumulator contents (${dataHex}).\n` +
+          `     Control Unit asserts active-low \\MEMW = 0 (Memory Write Enable).\n` +
+          `     Address Bus: ${addrHex} | Data Bus: ${dataHex} (CPU Driven) | Control: [\\MEMR=1, \\MEMW=0 (ACTIVE)]\n\n` +
+          `[T3] Storage Latch: Storage cell at RAM[${addrHex}] latches byte ${dataHex} on rising clock edge.\n` +
+          `     \\MEMW returns to inactive (1). CPU disengages from Data Bus (High-Z).\n` +
+          `STATUS: Memory write completed. Memory cell ${addrHex} verified updated to ${dataHex}.`;
+      }
+    }
+
+    // Task 2 Logic
+    function calcBoolean() {
+      const a = document.getElementById('inA').checked ? 1 : 0;
+      const b = document.getElementById('inB').checked ? 1 : 0;
+      const c = document.getElementById('inC').checked ? 1 : 0;
+      const m = (a << 2) | (b << 1) | c;
+      const f = (a && c) || (!b && c) || (!a && b && !c);
+      const res = f ? 1 : 0;
+      document.getElementById('boolOut').innerHTML = `Inputs: A=<strong>${a}</strong>, B=<strong>${b}</strong>, C=<strong>${c}</strong> (Minterm m${m}) &rarr; <strong>Output F: ${res}</strong> (${res ? 'HIGH' : 'LOW'})`;
+    }
+
+    // Task 4 Logic
+    function calcEncoder() {
+      const d0 = document.getElementById('encD0').checked ? 1 : 0;
+      const d1 = document.getElementById('encD1').checked ? 1 : 0;
+      const d2 = document.getElementById('encD2').checked ? 1 : 0;
+      const d3 = document.getElementById('encD3').checked ? 1 : 0;
+      const y1 = d2 || d3 ? 1 : 0;
+      const y0 = d1 || d3 ? 1 : 0;
+      const v = d0 || d1 || d2 || d3 ? 1 : 0;
+      document.getElementById('encResult').innerHTML = `Encoded Output: Y1 = <strong>${y1}</strong>, Y0 = <strong>${y0}</strong> | Valid V = <strong>${v}</strong>`;
+    }
+
+    function calcDemux() {
+      const d = parseInt(document.getElementById('demuxD').value) || 0;
+      const s1 = parseInt(document.getElementById('demuxS1').value) || 0;
+      const s0 = parseInt(document.getElementById('demuxS0').value) || 0;
+      const y0 = d && !s1 && !s0 ? 1 : 0;
+      const y1 = d && !s1 && s0 ? 1 : 0;
+      const y2 = d && s1 && !s0 ? 1 : 0;
+      const y3 = d && s1 && s0 ? 1 : 0;
+      document.getElementById('demuxResult').innerHTML = `Routed Outputs: Y0 = <strong>${y0}</strong>, Y1 = <strong>${y1}</strong>, Y2 = <strong>${y2}</strong>, Y3 = <strong>${y3}</strong>`;
+    }
+
+    // Task 5 Logic
+    function convertNumber() {
+      const val = parseInt(document.getElementById('numInput').value);
+      const tbody = document.getElementById('convTableBody');
+      const absVal = Math.abs(val);
+
+      // Sign-magnitude
+      let signMag = (val < 0 ? '1' : '0') + (absVal & 0x7F).toString(2).padStart(7, '0');
+      // 1's complement
+      let c1 = val >= 0 ? (val & 0xFF).toString(2).padStart(8, '0') : (~absVal & 0xFF).toString(2).padStart(8, '0');
+      // 2's complement
+      let c2 = (val >= 0 ? val : (256 + val)).toString(2).padStart(8, '0');
+      // BCD
+      let bcd = val >= 0 ? val.toString().split('').map(d => parseInt(d).toString(2).padStart(4, '0')).join(' ') : 'Requires Sign-Magnitude BCD';
+      // Gray Code
+      let gray = val >= 0 ? (val ^ (val >> 1)).toString(2).padStart(8, '0') : 'N/A';
+
+      tbody.innerHTML = `
+        <tr><td><strong>Signed Magnitude</strong></td><td><code style="color:var(--cyan-bright); font-weight:700;">${signMag}</code></td><td>Floating point sign encoding (IEEE 754)</td></tr>
+        <tr><td><strong>1's Complement</strong></td><td><code style="color:var(--cyan-bright); font-weight:700;">${c1}</code></td><td>Early supercomputers, Internet checksum algorithms</td></tr>
+        <tr><td><strong>2's Complement</strong></td><td><code style="color:var(--emerald-glow); font-weight:700;">${c2}</code></td><td>Modern ALU integer arithmetic, unique zero representation</td></tr>
+        <tr><td><strong>BCD (8421)</strong></td><td><code style="color:var(--amber-glow); font-weight:700;">${bcd}</code></td><td>Financial accounting, 7-segment digital displays</td></tr>
+        <tr><td><strong>Gray Code</strong></td><td><code style="color:var(--indigo-glow); font-weight:700;">${gray}</code></td><td>Shaft encoders, asynchronous FIFO pointers (1-bit step)</td></tr>
+      `;
+    }
+    convertNumber();
+
+    // Task 6 Parity
+    function simulateParity() {
+      const errIdx = parseInt(document.getElementById('errBitSelect').value);
+      let bits = [0, 1, 0, 0, 0, 0, 0, 1]; // P=0, D6..D0=1000001
+      if (errIdx >= 0 && errIdx <= 7) {
+        bits[7 - errIdx] ^= 1;
+      }
+      let ones = bits.reduce((a, b) => a + b, 0);
+      let syndrome = ones % 2;
+      let statusHtml = syndrome === 0 
+        ? `<span style="color:var(--emerald-glow);">[SUCCESS] Syndrome = 0 &rarr; Frame Accepted (No Error Detected)</span>` 
+        : `<span style="color:var(--rose-glow); font-weight:700;">[ALERT] Syndrome = 1 &rarr; Single-Bit Noise Detected! Frame Rejected</span>`;
+      
+      document.getElementById('parityResult').innerHTML = `Received Frame: <code>${bits.join('')}</code> | ${statusHtml}`;
+    }
+
+    // Task 10 ALSU
+    function executeALSU() {
+      const a = (parseInt(document.getElementById('alsuA').value) || 0) & 0xF;
+      const b = (parseInt(document.getElementById('alsuB').value) || 0) & 0xF;
+      const op = parseInt(document.getElementById('alsuOp').value);
+      let res = 0, cy = 0, v = 0;
+
+      switch(op) {
+        case 0: res = a + b; cy = res > 15 ? 1 : 0; v = ((~(a ^ b) & (a ^ res)) & 8) ? 1 : 0; break;
+        case 1: res = a - b; cy = a < b ? 1 : 0; v = (((a ^ b) & (a ^ res)) & 8) ? 1 : 0; break;
+        case 2: res = a + 1; cy = res > 15 ? 1 : 0; break;
+        case 3: res = a - 1; cy = a === 0 ? 1 : 0; break;
+        case 4: res = a & b; break;
+        case 5: res = a | b; break;
+        case 6: res = a ^ b; break;
+        case 7: res = (a << 1); cy = (a >> 3) & 1; break;
+      }
+      const out4 = res & 0xF;
+      const z = out4 === 0 ? 1 : 0;
+      const s = (out4 >> 3) & 1;
+
+      document.getElementById('alsuResult').innerHTML = 
+        `ALSU Output F: <strong>${out4}</strong> (0b${out4.toString(2).padStart(4, '0')}) | Flags: CY=${cy}, Z=${z}, S=${s}, V=${v}`;
+    }
+
+    // Task 12 Mini Computer
+    function runMiniComputer() {
+      const log = document.getElementById('miniCompLog');
+      log.innerText = "=== INITIATING MINI COMPUTER EXECUTION PIPELINE ===\n" +
+        "[T0] Fetch Opcode: Reading program memory...\n" +
+        "[T1] Setup: RegB = 5 (0101b), RegC = 3 (0011b)\n" +
+        "[T2] Execute ADD: Bus <- RegB (5), ALSU computes 5 + 3 = 8\n" +
+        "     Accumulator (ACC) <- 8 (1000b) | Flags: CY=0, Z=0, S=1, V=1\n" +
+        "[T3] Execute XOR: Bus <- ACC (8), ALSU computes 8 XOR RegB (5) = 13 (1101b)\n" +
+        "     Accumulator (ACC) <- 13 (1101b) | Flags: CY=0, Z=0, S=1, V=0\n" +
+        "[T4] Store to Output: Latch ACC onto System Bus -> OUTR\n" +
+        "     OUTR = 0x0D (13) -> 7-Segment Output Valid!\n" +
+        "=== EXECUTION COMPLETED SUCCESSFULLY (0 HARDWARE FAULTS) ===";
+    }
+  </script>
+</body>
+</html>

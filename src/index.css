@@ -1,0 +1,475 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #080C15;
+  color: #F1F5F9;
+  background-image: 
+    radial-gradient(ellipse at 80% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 40%, rgba(6, 182, 212, 0.07) 0%, transparent 60%);
+  background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html:not(.dark) body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  background-image: 
+    radial-gradient(ellipse at 80% 0%, rgba(99, 102, 241, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 40%, rgba(6, 182, 212, 0.04) 0%, transparent 60%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080C15;
+}
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.6);
+}
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.04);
+}
+
+html:not(.dark) .glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.glass-card:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+}
+html:not(.dark) .glass-card:hover {
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+/* Microprocessor & Hardware Logo Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.5)) drop-shadow(0 0 12px rgba(99, 102, 241, 0.3));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.9)) drop-shadow(0 0 24px rgba(99, 102, 241, 0.6));
+    opacity: 1;
+  }
+}
+
+@keyframes circuit-dash {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chip-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes signal-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 18s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-circuit-dash {
+  stroke-dasharray: 4, 3;
+  animation: circuit-dash 2s linear infinite;
+}
+
+.animate-chip-breathe {
+  animation: chip-breathe 4s ease-in-out infinite;
+}
+
+.animate-signal-ping {
+  animation: signal-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* CRT Scanlines & Terminal Overlay */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+}
+
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.85);
+}
+
+/* Cyber Shimmer Light Card Effect */
+.cyber-card {
+  position: relative;
+  background: rgba(10, 15, 29, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6), 0 0 15px -3px rgba(6, 182, 212, 0.12);
+  transition: all 0.3s ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 15px 50px -10px rgba(0, 0, 0, 0.7), 0 0 25px -3px rgba(6, 182, 212, 0.25);
+}
+
+/* Neon Text Glow */
+.text-neon-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.7), 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+.text-neon-emerald {
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.7), 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Sidebar Tab Click Micro-Animations */
+@keyframes tab-click-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.8);
+  }
+  45% {
+    transform: scale(1.025);
+    box-shadow: 0 0 25px 4px rgba(6, 182, 212, 0.55);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+  }
+}
+
+.animate-tab-click {
+  animation: tab-click-pulse 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tab-laser-sweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(350%);
+    opacity: 0;
+  }
+}
+
+.laser-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent);
+  animation: tab-laser-sweep 0.45s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes content-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-content {
+  animation: content-fade-in 0.28s ease-out forwards;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HARDWARE & SILICON CIRCUIT ANIMATION SUITE
+───────────────────────────────────────────────────────────── */
+
+/* Active SVG Wire Dashes: Marching ants on active logic signals */
+@keyframes wire-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-wire {
+  stroke-dasharray: 6 4;
+  animation: wire-dash 0.75s linear infinite;
+}
+
+.animate-wire-fast {
+  stroke-dasharray: 5 3;
+  animation: wire-dash 0.4s linear infinite;
+}
+
+/* Electric Node & Chip Pulse */
+@keyframes electric-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(6, 182, 212, 0.4), inset 0 0 4px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.85), 0 0 35px rgba(99, 102, 241, 0.45), inset 0 0 8px rgba(6, 182, 212, 0.5);
+  }
+}
+
+.animate-electric-pulse {
+  animation: electric-pulse 1.8s ease-in-out infinite;
+}
+
+/* Flowing Data Packet Stream */
+@keyframes data-flow-packet {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300%);
+    opacity: 0;
+  }
+}
+
+.animate-data-flow {
+  animation: data-flow-packet 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Floating Hardware Pedestals & IC Chips */
+@keyframes float-chip {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float-chip 3.5s ease-in-out infinite;
+}
+
+/* Phosphor 7-Segment Bloom Pulse */
+@keyframes phosphor-bloom {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.6)) drop-shadow(0 0 10px rgba(6, 182, 212, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.95)) drop-shadow(0 0 20px rgba(34, 211, 238, 0.6));
+  }
+}
+
+.animate-phosphor {
+  animation: phosphor-bloom 2s ease-in-out infinite;
+}
+
+/* Rotating Radar / Oscillogram Scanner */
+@keyframes radar-scan {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar {
+  animation: radar-scan 4s linear infinite;
+  transform-origin: center;
+}
+
+/* Holographic Card Border Shimmer */
+@keyframes border-shimmer {
+  0%, 100% {
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+  }
+  50% {
+    border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.35);
+  }
+}
+
+.animate-glow-border {
+  animation: border-shimmer 2.8s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL LIGHT MODE STYLING SUITE
+───────────────────────────────────────────────────────────── */
+html.light,
+html:not(.dark) {
+  color-scheme: light;
+}
+
+/* Outer Workbench Containers in Light Mode */
+html:not(.dark) [class*="from-[#070b14]"],
+html:not(.dark) [class*="from-[#060a14]"],
+html:not(.dark) [class*="from-[#080d1a]"] {
+  background-image: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Sub-panels & Cards inside workbenches in Light Mode */
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/70,
+html:not(.dark) .bg-slate-900\/90,
+html:not(.dark) .bg-slate-900\/95,
+html:not(.dark) .bg-slate-900,
+html:not(.dark) [class*="bg-slate-900/"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+html:not(.dark) .bg-slate-950,
+html:not(.dark) .bg-slate-950\/80,
+html:not(.dark) .bg-slate-950\/90,
+html:not(.dark) [class*="bg-slate-950"] {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Inner Schematics / Displays in Light Mode */
+html:not(.dark) .bg-\[\#060a12\],
+html:not(.dark) .bg-\[\#070e1c\] {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* High Contrast Deep Slate Typography in Light Mode */
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Borders in Light Mode */
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-800\/80 {
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .border-slate-700,
+html:not(.dark) .border-slate-700\/40,
+html:not(.dark) .border-slate-700\/60 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Inactive buttons in Light Mode */
+html:not(.dark) button.bg-slate-800,
+html:not(.dark) button.bg-slate-800\/60,
+html:not(.dark) button.bg-slate-800\/80,
+html:not(.dark) button.bg-slate-950 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+html:not(.dark) button.bg-slate-800:hover,
+html:not(.dark) button.bg-slate-800\/60:hover,
+html:not(.dark) button.bg-slate-800\/80:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+

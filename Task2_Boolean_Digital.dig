@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>1</version>
+  <attributes/>
+  <visualElements>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>A</string></entry>
+      </elementAttributes>
+      <pos x="180" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>B</string></entry>
+      </elementAttributes>
+      <pos x="180" y="200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>C</string></entry>
+      </elementAttributes>
+      <pos x="180" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="240" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="240" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="240" y="320"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes>
+        <entry><string>Inputs</string><int>2</int></entry>
+        <entry><string>Label</string><string>AC</string></entry>
+      </elementAttributes>
+      <pos x="380" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes>
+        <entry><string>Inputs</string><int>2</int></entry>
+        <entry><string>Label</string><string>B_prime_C</string></entry>
+      </elementAttributes>
+      <pos x="380" y="200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes>
+        <entry><string>Inputs</string><int>3</int></entry>
+        <entry><string>Label</string><string>A_prime_B_C_prime</string></entry>
+      </elementAttributes>
+      <pos x="380" y="280"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Or</elementName>
+      <elementAttributes>
+        <entry><string>Inputs</string><int>3</int></entry>
+        <entry><string>Label</string><string>F</string></entry>
+      </elementAttributes>
+      <pos x="520" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>Output_F</string></entry>
+      </elementAttributes>
+      <pos x="600" y="200"/>
+    </visualElement>
+  </visualElements>
+  <wires>
+    <wire><p1 x="180" y="100"/><p2 x="220" y="100"/></wire>
+    <wire><p1 x="220" y="100"/><p2 x="380" y="100"/></wire>
+    <wire><p1 x="220" y="100"/><p2 x="220" y="120"/></wire>
+    <wire><p1 x="220" y="120"/><p2 x="240" y="120"/></wire>
+    
+    <wire><p1 x="180" y="200"/><p2 x="210" y="200"/></wire>
+    <wire><p1 x="210" y="200"/><p2 x="210" y="220"/></wire>
+    <wire><p1 x="210" y="220"/><p2 x="240" y="220"/></wire>
+    <wire><p1 x="210" y="200"/><p2 x="210" y="300"/></wire>
+    <wire><p1 x="210" y="300"/><p2 x="380" y="300"/></wire>
+    
+    <wire><p1 x="180" y="300"/><p2 x="200" y="300"/></wire>
+    <wire><p1 x="200" y="300"/><p2 x="200" y="320"/></wire>
+    <wire><p1 x="200" y="320"/><p2 x="240" y="320"/></wire>
+    <wire><p1 x="200" y="300"/><p2 x="320" y="300"/></wire>
+    <wire><p1 x="320" y="140"/><p2 x="320" y="240"/></wire>
+    <wire><p1 x="320" y="240"/><p2 x="320" y="300"/></wire>
+    <wire><p1 x="320" y="140"/><p2 x="380" y="140"/></wire>
+    <wire><p1 x="320" y="240"/><p2 x="380" y="240"/></wire>
+    
+    <wire><p1 x="280" y="220"/><p2 x="380" y="200"/></wire>
+    <wire><p1 x="280" y="120"/><p2 x="350" y="120"/></wire>
+    <wire><p1 x="350" y="120"/><p2 x="350" y="280"/></wire>
+    <wire><p1 x="350" y="280"/><p2 x="380" y="280"/></wire>
+    <wire><p1 x="280" y="320"/><p2 x="380" y="320"/></wire>
+    
+    <wire><p1 x="440" y="120"/><p2 x="480" y="120"/></wire>
+    <wire><p1 x="480" y="120"/><p2 x="480" y="180"/></wire>
+    <wire><p1 x="480" y="180"/><p2 x="520" y="180"/></wire>
+    
+    <wire><p1 x="440" y="220"/><p2 x="520" y="200"/></wire>
+    
+    <wire><p1 x="440" y="300"/><p2 x="480" y="300"/></wire>
+    <wire><p1 x="480" y="300"/><p2 x="480" y="220"/></wire>
+    <wire><p1 x="480" y="220"/><p2 x="520" y="220"/></wire>
+    
+    <wire><p1 x="580" y="200"/><p2 x="600" y="200"/></wire>
+  </wires>
+</circuit>

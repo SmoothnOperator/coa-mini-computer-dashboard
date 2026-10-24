@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>1</version>
+  <attributes/>
+  <visualElements>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes><entry><string>Label</string><string>D_IN</string></entry></elementAttributes>
+      <pos x="140" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes><entry><string>Label</string><string>S1</string></entry></elementAttributes>
+      <pos x="140" y="160"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes><entry><string>Label</string><string>S0</string></entry></elementAttributes>
+      <pos x="140" y="240"/>
+    </visualElement>
+    
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes><entry><string>Label</string><string>S1_inv</string></entry></elementAttributes>
+      <pos x="200" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes><entry><string>Label</string><string>S0_inv</string></entry></elementAttributes>
+      <pos x="200" y="260"/>
+    </visualElement>
+    
+    <!-- Y0 = D * S1' * S0' -->
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes><entry><string>Inputs</string><int>3</int></entry><entry><string>Label</string><string>AND_Y0</string></entry></elementAttributes>
+      <pos x="360" y="80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes><entry><string>Label</string><string>Y0</string></entry></elementAttributes>
+      <pos x="460" y="100"/>
+    </visualElement>
+    
+    <!-- Y1 = D * S1' * S0 -->
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes><entry><string>Inputs</string><int>3</int></entry><entry><string>Label</string><string>AND_Y1</string></entry></elementAttributes>
+      <pos x="360" y="160"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes><entry><string>Label</string><string>Y1</string></entry></elementAttributes>
+      <pos x="460" y="180"/>
+    </visualElement>
+    
+    <!-- Y2 = D * S1 * S0' -->
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes><entry><string>Inputs</string><int>3</int></entry><entry><string>Label</string><string>AND_Y2</string></entry></elementAttributes>
+      <pos x="360" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes><entry><string>Label</string><string>Y2</string></entry></elementAttributes>
+      <pos x="460" y="260"/>
+    </visualElement>
+    
+    <!-- Y3 = D * S1 * S0 -->
+    <visualElement>
+      <elementName>And</elementName>
+      <elementAttributes><entry><string>Inputs</string><int>3</int></entry><entry><string>Label</string><string>AND_Y3</string></entry></elementAttributes>
+      <pos x="360" y="320"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes><entry><string>Label</string><string>Y3</string></entry></elementAttributes>
+      <pos x="460" y="340"/>
+    </visualElement>
+  </visualElements>
+  <wires>
+    <!-- Distribute D_IN -->
+    <wire><p1 x="140" y="80"/><p2 x="300" y="80"/></wire>
+    <wire><p1 x="300" y="80"/><p2 x="360" y="80"/></wire>
+    <wire><p1 x="300" y="80"/><p2 x="300" y="160"/></wire>
+    <wire><p1 x="300" y="160"/><p2 x="360" y="160"/></wire>
+    <wire><p1 x="300" y="160"/><p2 x="300" y="240"/></wire>
+    <wire><p1 x="300" y="240"/><p2 x="360" y="240"/></wire>
+    <wire><p1 x="300" y="240"/><p2 x="300" y="320"/></wire>
+    <wire><p1 x="300" y="320"/><p2 x="360" y="320"/></wire>
+    
+    <!-- Distribute S1 and S1_inv -->
+    <wire><p1 x="140" y="160"/><p2 x="170" y="160"/></wire>
+    <wire><p1 x="170" y="160"/><p2 x="170" y="180"/></wire>
+    <wire><p1 x="170" y="180"/><p2 x="200" y="180"/></wire>
+    <wire><p1 x="170" y="160"/><p2 x="260" y="160"/></wire>
+    <wire><p1 x="260" y="160"/><p2 x="260" y="260"/></wire>
+    <wire><p1 x="260" y="260"/><p2 x="360" y="260"/></wire>
+    <wire><p1 x="260" y="260"/><p2 x="260" y="340"/></wire>
+    <wire><p1 x="260" y="340"/><p2 x="360" y="340"/></wire>
+    
+    <wire><p1 x="240" y="180"/><p2 x="280" y="180"/></wire>
+    <wire><p1 x="280" y="100"/><p2 x="280" y="180"/></wire>
+    <wire><p1 x="280" y="100"/><p2 x="360" y="100"/></wire>
+    <wire><p1 x="280" y="180"/><p2 x="360" y="180"/></wire>
+    
+    <!-- Distribute S0 and S0_inv -->
+    <wire><p1 x="140" y="240"/><p2 x="160" y="240"/></wire>
+    <wire><p1 x="160" y="240"/><p2 x="160" y="260"/></wire>
+    <wire><p1 x="160" y="260"/><p2 x="200" y="260"/></wire>
+    <wire><p1 x="160" y="240"/><p2 x="240" y="240"/></wire>
+    <wire><p1 x="240" y="200"/><p2 x="240" y="240"/></wire>
+    <wire><p1 x="240" y="200"/><p2 x="360" y="200"/></wire>
+    <wire><p1 x="240" y="240"/><p2 x="240" y="360"/></wire>
+    <wire><p1 x="240" y="360"/><p2 x="360" y="360"/></wire>
+    
+    <wire><p1 x="240" y="260"/><p2 x="250" y="260"/></wire>
+    <wire><p1 x="250" y="120"/><p2 x="250" y="260"/></wire>
+    <wire><p1 x="250" y="120"/><p2 x="360" y="120"/></wire>
+    <wire><p1 x="250" y="260"/><p2 x="250" y="280"/></wire>
+    <wire><p1 x="250" y="280"/><p2 x="360" y="280"/></wire>
+    
+    <!-- Outputs -->
+    <wire><p1 x="420" y="100"/><p2 x="460" y="100"/></wire>
+    <wire><p1 x="420" y="180"/><p2 x="460" y="180"/></wire>
+    <wire><p1 x="420" y="260"/><p2 x="460" y="260"/></wire>
+    <wire><p1 x="420" y="340"/><p2 x="460" y="340"/></wire>
+  </wires>
+</circuit>
