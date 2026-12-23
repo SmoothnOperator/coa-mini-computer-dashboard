@@ -234,6 +234,7 @@ export const LogicAnalyzerScope: React.FC<LogicAnalyzerScopeProps> = ({
               onClose();
             }}
             className="p-1 rounded bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors"
+            aria-label="Close logic analyzer scope"
           >
             <X className="w-4 h-4" />
           </button>

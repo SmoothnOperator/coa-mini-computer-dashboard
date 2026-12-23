@@ -330,6 +330,7 @@ export const AnimatedProjectArtifacts: React.FC = () => {
                 type="button"
                 onClick={() => setActiveModal(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -429,6 +430,7 @@ export const AnimatedProjectArtifacts: React.FC = () => {
                 type="button"
                 onClick={() => setActiveModal(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -518,6 +520,7 @@ export const AnimatedProjectArtifacts: React.FC = () => {
                 type="button"
                 onClick={() => setActiveModal(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>

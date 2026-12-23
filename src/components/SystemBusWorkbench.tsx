@@ -379,6 +379,7 @@ export const SystemBusWorkbench: React.FC<SystemBusWorkbenchProps> = ({
               onClick={handleResetStepper}
               className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
               title="Reset T-State Machine"
+              aria-label="Reset T-State Machine"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
