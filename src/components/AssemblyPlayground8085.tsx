@@ -130,7 +130,10 @@ export const AssemblyPlayground8085: React.FC = () => {
   const [executionSpeed, setExecutionSpeed] = useState<number>(400); // ms per step
   const [executionLog, setExecutionLog] = useState<string[]>(['Ready. Press Step (F8) or Run to start 8085 simulation.']);
   const [tStates, setTStates] = useState<number>(0);
+  const [assemblyError, setAssemblyError] = useState<string | null>(null);
 
+  const MAX_EXECUTION_STEPS = 10000;
+  const stepCountRef = useRef<number>(0);
   const runTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Helper: calculate parity (true if even number of set bits)
@@ -145,15 +148,29 @@ export const AssemblyPlayground8085: React.FC = () => {
   };
 
   // Helper: parse numbers from string (hex e.g. 38H or 0x38, or decimal)
-  const parseVal = (str: string): number => {
-    str = str.trim().toUpperCase();
-    if (str.endsWith('H')) {
-      return parseInt(str.slice(0, -1), 16) || 0;
+  const parseVal = (str?: string): number => {
+    if (!str || !str.trim()) {
+      throw new Error('Missing numeric operand');
     }
-    if (str.startsWith('0X')) {
-      return parseInt(str.slice(2), 16) || 0;
+    const normalized = str.trim().toUpperCase();
+    if (normalized.endsWith('H')) {
+      const hexPart = normalized.slice(0, -1);
+      if (!/^[0-9A-F]+$/.test(hexPart)) {
+        throw new Error(`Invalid hexadecimal operand '${str}'`);
+      }
+      return parseInt(hexPart, 16);
     }
-    return parseInt(str, 10) || 0;
+    if (normalized.startsWith('0X')) {
+      const hexPart = normalized.slice(2);
+      if (!/^[0-9A-F]+$/.test(hexPart)) {
+        throw new Error(`Invalid hexadecimal operand '${str}'`);
+      }
+      return parseInt(hexPart, 16);
+    }
+    if (!/^[0-9]+$/.test(normalized)) {
+      throw new Error(`Invalid numeric operand '${str}'`);
+    }
+    return parseInt(normalized, 10);
   };
 
   // Helper: parse lines and labels
@@ -191,8 +208,10 @@ export const AssemblyPlayground8085: React.FC = () => {
   // Reset CPU and Memory
   const handleReset = () => {
     if (runTimerRef.current) clearInterval(runTimerRef.current);
+    stepCountRef.current = 0;
     setIsRunning(false);
     setIsHalted(false);
+    setAssemblyError(null);
     setCurrentLineIndex(0);
     setTStates(0);
     setOutPort(0);
@@ -227,6 +246,15 @@ export const AssemblyPlayground8085: React.FC = () => {
 
   // Single Step Execution
   const stepInstruction = (): boolean => {
+    if (stepCountRef.current >= MAX_EXECUTION_STEPS) {
+      const capMsg = `Execution stopped: max step limit (${MAX_EXECUTION_STEPS}) reached (possible infinite loop).`;
+      setIsRunning(false);
+      setIsHalted(true);
+      setAssemblyError(capMsg);
+      setExecutionLog((prev) => [`[ERROR] ${capMsg}`, ...prev.slice(0, 9)]);
+      return false;
+    }
+
     const { lines, labelMap } = getExecutableLines(code);
 
     if (currentLineIndex >= lines.length) {
@@ -244,13 +272,23 @@ export const AssemblyPlayground8085: React.FC = () => {
     let nextIndex = currentLineIndex + 1;
     let cyclesAdded = 4;
     let logMessage = '';
+    let haltedNow = false;
 
     const newRegs = { ...registers };
     const newFlags = { ...flags };
     const newRam = { ...ram };
 
+    const requireReg = (token?: string): string => {
+      if (!token) throw new Error(`Missing register operand for ${op}`);
+      const r = token.toUpperCase();
+      if (!['A', 'B', 'C', 'D', 'E', 'H', 'L', 'M'].includes(r)) {
+        throw new Error(`Invalid register '${token}' for ${op}`);
+      }
+      return r;
+    };
+
     const getReg = (r: string): number => {
-      r = r.toUpperCase();
+      r = requireReg(r);
       if (r === 'A') return newRegs.A;
       if (r === 'B') return newRegs.B;
       if (r === 'C') return newRegs.C;
@@ -258,15 +296,12 @@ export const AssemblyPlayground8085: React.FC = () => {
       if (r === 'E') return newRegs.E;
       if (r === 'H') return newRegs.H;
       if (r === 'L') return newRegs.L;
-      if (r === 'M') {
-        const addr = (newRegs.H << 8) | newRegs.L;
-        return newRam[addr] || 0;
-      }
-      return 0;
+      const addr = (newRegs.H << 8) | newRegs.L;
+      return newRam[addr] || 0;
     };
 
     const setReg = (r: string, val: number) => {
-      r = r.toUpperCase();
+      r = requireReg(r);
       val = val & 0xff;
       if (r === 'A') newRegs.A = val;
       else if (r === 'B') newRegs.B = val;
@@ -275,7 +310,7 @@ export const AssemblyPlayground8085: React.FC = () => {
       else if (r === 'E') newRegs.E = val;
       else if (r === 'H') newRegs.H = val;
       else if (r === 'L') newRegs.L = val;
-      else if (r === 'M') {
+      else {
         const addr = (newRegs.H << 8) | newRegs.L;
         newRam[addr] = val;
       }
@@ -290,10 +325,21 @@ export const AssemblyPlayground8085: React.FC = () => {
       newFlags.AC = false;
     };
 
+    const resolveJumpTarget = (token?: string): string => {
+      if (!token || !token.trim()) {
+        throw new Error(`Missing jump label for ${op}`);
+      }
+      const target = token.trim().toUpperCase();
+      if (labelMap[target] === undefined) {
+        throw new Error(`Undefined jump label '${target}' in ${op}`);
+      }
+      return target;
+    };
+
     try {
       switch (op) {
         case 'MVI': {
-          const target = tokens[1].toUpperCase();
+          const target = requireReg(tokens[1]);
           const imm = parseVal(tokens[2]);
           setReg(target, imm);
           cyclesAdded = target === 'M' ? 10 : 7;
@@ -303,8 +349,8 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         case 'MOV': {
-          const dst = tokens[1].toUpperCase();
-          const src = tokens[2].toUpperCase();
+          const dst = requireReg(tokens[1]);
+          const src = requireReg(tokens[2]);
           const val = getReg(src);
           setReg(dst, val);
           cyclesAdded = (dst === 'M' || src === 'M') ? 7 : 4;
@@ -314,7 +360,11 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         case 'LXI': {
+          if (!tokens[1]) throw new Error('Missing register pair for LXI');
           const pair = tokens[1].toUpperCase();
+          if (!['B', 'D', 'H', 'SP'].includes(pair)) {
+            throw new Error(`Invalid register pair '${tokens[1]}' for LXI`);
+          }
           const val16 = parseVal(tokens[2]);
           cyclesAdded = 10;
           if (pair === 'H') {
@@ -470,26 +520,20 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         case 'JMP': {
-          const target = tokens[1].toUpperCase();
-          if (labelMap[target] !== undefined) {
-            nextIndex = labelMap[target];
-            cyclesAdded = 10;
-            logMessage = `JMP ${target} (Jump taken to instruction ${nextIndex + 1})`;
-          } else {
-            logMessage = `JMP target '${target}' not found`;
-          }
+          const target = resolveJumpTarget(tokens[1]);
+          nextIndex = labelMap[target];
+          cyclesAdded = 10;
+          logMessage = `JMP ${target} (Jump taken to instruction ${nextIndex + 1})`;
           soundFX.playClick(850);
           break;
         }
 
         case 'JNZ': {
-          const target = tokens[1].toUpperCase();
+          const target = resolveJumpTarget(tokens[1]);
           if (!newFlags.Z) {
-            if (labelMap[target] !== undefined) {
-              nextIndex = labelMap[target];
-              cyclesAdded = 10;
-              logMessage = `JNZ ${target} -> Branch TAKEN (Zero=0)`;
-            }
+            nextIndex = labelMap[target];
+            cyclesAdded = 10;
+            logMessage = `JNZ ${target} -> Branch TAKEN (Zero=0)`;
           } else {
             cyclesAdded = 7;
             logMessage = `JNZ ${target} -> Branch NOT TAKEN (Zero=1)`;
@@ -499,13 +543,11 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         case 'JZ': {
-          const target = tokens[1].toUpperCase();
+          const target = resolveJumpTarget(tokens[1]);
           if (newFlags.Z) {
-            if (labelMap[target] !== undefined) {
-              nextIndex = labelMap[target];
-              cyclesAdded = 10;
-              logMessage = `JZ ${target} -> Branch TAKEN (Zero=1)`;
-            }
+            nextIndex = labelMap[target];
+            cyclesAdded = 10;
+            logMessage = `JZ ${target} -> Branch TAKEN (Zero=1)`;
           } else {
             cyclesAdded = 7;
             logMessage = `JZ ${target} -> Branch NOT TAKEN (Zero=0)`;
@@ -515,13 +557,11 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         case 'JC': {
-          const target = tokens[1].toUpperCase();
+          const target = resolveJumpTarget(tokens[1]);
           if (newFlags.CY) {
-            if (labelMap[target] !== undefined) {
-              nextIndex = labelMap[target];
-              cyclesAdded = 10;
-              logMessage = `JC ${target} -> Branch TAKEN (Carry=1)`;
-            }
+            nextIndex = labelMap[target];
+            cyclesAdded = 10;
+            logMessage = `JC ${target} -> Branch TAKEN (Carry=1)`;
           } else {
             cyclesAdded = 7;
             logMessage = `JC ${target} -> Branch NOT TAKEN (Carry=0)`;
@@ -531,13 +571,11 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         case 'JNC': {
-          const target = tokens[1].toUpperCase();
+          const target = resolveJumpTarget(tokens[1]);
           if (!newFlags.CY) {
-            if (labelMap[target] !== undefined) {
-              nextIndex = labelMap[target];
-              cyclesAdded = 10;
-              logMessage = `JNC ${target} -> Branch TAKEN (Carry=0)`;
-            }
+            nextIndex = labelMap[target];
+            cyclesAdded = 10;
+            logMessage = `JNC ${target} -> Branch TAKEN (Carry=0)`;
           } else {
             cyclesAdded = 7;
             logMessage = `JNC ${target} -> Branch NOT TAKEN (Carry=1)`;
@@ -555,8 +593,15 @@ export const AssemblyPlayground8085: React.FC = () => {
           break;
         }
 
+        case 'NOP': {
+          cyclesAdded = 4;
+          logMessage = 'NOP -> No Operation';
+          break;
+        }
+
         case 'HLT': {
           cyclesAdded = 5;
+          haltedNow = true;
           setIsHalted(true);
           setIsRunning(false);
           logMessage = `HLT -> CPU Halted. All operations locked until reset.`;
@@ -565,14 +610,21 @@ export const AssemblyPlayground8085: React.FC = () => {
         }
 
         default:
-          logMessage = `Ignored or NOP: ${op}`;
-          cyclesAdded = 4;
-          break;
+          throw new Error(`Unknown opcode '${op}'`);
       }
-    } catch {
-      logMessage = `Error parsing instruction: ${currentInst.text}`;
+    } catch (err) {
+      const errMsg = err instanceof Error ? err.message : `Error parsing instruction: ${currentInst.text}`;
+      const lineNum = currentInst.originalIndex + 1;
+      const fullErr = `Line ${lineNum}: ${errMsg}`;
+      setIsRunning(false);
+      setIsHalted(true);
+      setAssemblyError(fullErr);
+      setExecutionLog((prev) => [`[ERROR] ${fullErr}`, ...prev.slice(0, 9)]);
+      return false;
     }
 
+    stepCountRef.current += 1;
+    setAssemblyError(null);
     newRegs.PC = 0x2000 + nextIndex * 2;
     setRegisters(newRegs);
     setFlags(newFlags);
@@ -581,7 +633,7 @@ export const AssemblyPlayground8085: React.FC = () => {
     setTStates((t) => t + cyclesAdded);
     setExecutionLog((prev) => [`[${tStates + cyclesAdded}T] ${logMessage}`, ...prev.slice(0, 9)]);
 
-    return !isHalted && op !== 'HLT' && nextIndex < lines.length;
+    return !haltedNow && nextIndex < lines.length;
   };
 
   // Run / Auto-step Loop
@@ -776,7 +828,10 @@ export const AssemblyPlayground8085: React.FC = () => {
             <div className="relative flex-1">
               <textarea
                 value={code}
-                onChange={(e) => setCode(e.target.value)}
+                onChange={(e) => {
+                  setCode(e.target.value);
+                  if (assemblyError) setAssemblyError(null);
+                }}
                 rows={16}
                 spellCheck={false}
                 className="w-full h-full bg-transparent text-slate-200 p-3 leading-5 resize-none focus:outline-none focus:ring-0 font-mono text-xs"
@@ -784,6 +839,13 @@ export const AssemblyPlayground8085: React.FC = () => {
               />
             </div>
           </div>
+
+          {assemblyError && (
+            <div role="alert" className="p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 font-mono text-xs flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+              <span>{assemblyError}</span>
+            </div>
+          )}
 
           {/* Execution Log Readout Console */}
           <div className="p-3 bg-slate-950/90 rounded-xl border border-slate-800 font-mono text-[11px] space-y-1">
