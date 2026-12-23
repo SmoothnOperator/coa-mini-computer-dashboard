@@ -177,6 +177,7 @@ export const InteractiveKMapDiagram: React.FC = () => {
             onClick={mapMode === '3var' ? reset3ToDefault : reset4ToDefault}
             className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white border border-slate-700 transition-colors"
             title="Reset K-Map to Specification Preset"
+            aria-label="Reset K-Map to specification preset"
           >
             <RotateCcw className="w-4 h-4" />
           </button>

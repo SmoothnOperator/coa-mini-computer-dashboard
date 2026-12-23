@@ -346,6 +346,7 @@ export default function App(): React.JSX.Element {
                   : 'bg-slate-100 border-slate-200 hover:border-cyan-500 text-slate-700'
               }`}
               title="Replay Holographic Microprocessor Boot Intro Sequence (B)"
+              aria-label="Replay microprocessor boot intro sequence"
             >
               <Cpu className="w-4 h-4 text-cyan-500 group-hover:rotate-45 transition-transform" />
               <span className="hidden md:inline font-bold">BOOT INTRO</span>
@@ -364,6 +365,7 @@ export default function App(): React.JSX.Element {
                   : 'bg-slate-100 border-slate-200 hover:border-cyan-500 text-slate-700'
               }`}
               title="Command Palette & Shortcuts (Ctrl+K)"
+              aria-label="Open command palette"
             >
               <Command className="w-4 h-4 text-cyan-500" />
               <span className="hidden md:inline font-bold">CMD</span>
@@ -384,6 +386,7 @@ export default function App(): React.JSX.Element {
                   : 'bg-slate-100 border-slate-200 hover:border-emerald-500 text-slate-700'
               }`}
               title="Logic Analyzer Scope (L)"
+              aria-label="Toggle logic analyzer scope"
             >
               <Activity className="w-4 h-4 text-emerald-500 animate-pulse" />
               <span className="hidden lg:inline">SCOPE</span>
@@ -402,6 +405,7 @@ export default function App(): React.JSX.Element {
                   : 'bg-slate-100 border-slate-200 hover:border-indigo-400 text-indigo-600 shadow-xs'
               }`}
               title="Toggle theme"
+              aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
             </button>
@@ -492,6 +496,7 @@ export default function App(): React.JSX.Element {
                       : 'hover:bg-slate-100 text-slate-500 hover:text-cyan-600'
                   }`}
                   title={isSidebarCollapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'}
+                  aria-label={isSidebarCollapsed ? 'Expand navigation sidebar' : 'Collapse navigation sidebar'}
                 >
                   {isSidebarCollapsed ? (
                     <PanelLeftOpen className="w-4 h-4 text-cyan-400" />

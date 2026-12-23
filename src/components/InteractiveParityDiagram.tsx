@@ -171,6 +171,7 @@ export const InteractiveParityDiagram: React.FC = () => {
             }}
             className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white"
             title="Reset to ASCII 'A'"
+            aria-label="Reset parity data bits to ASCII A"
           >
             <RotateCcw className="w-4 h-4" />
           </button>

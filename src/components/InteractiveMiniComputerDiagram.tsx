@@ -187,6 +187,7 @@ export const InteractiveMiniComputerDiagram: React.FC = () => {
             }}
             className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white"
             title="Reset"
+            aria-label="Reset mini-computer simulation"
           >
             <RotateCcw className="w-4 h-4" />
           </button>

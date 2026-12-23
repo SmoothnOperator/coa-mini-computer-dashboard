@@ -290,6 +290,7 @@ export const InteractiveArchitectureDiagram: React.FC<InteractiveArchitectureDia
             }}
             className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white border border-slate-700 transition-colors"
             title="Reset Architecture State"
+            aria-label="Reset architecture state"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
