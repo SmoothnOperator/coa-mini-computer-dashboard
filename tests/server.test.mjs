@@ -90,6 +90,14 @@ describe('COA Mini-Computer Production Server', () => {
     assert.equal(res.headers['x-content-type-options'], 'nosniff');
     assert.equal(res.headers['x-frame-options'], 'DENY');
     assert.equal(res.headers['referrer-policy'], 'strict-origin-when-cross-origin');
+    assert.equal(
+      res.headers['content-security-policy'],
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    );
+    assert.equal(
+      res.headers['permissions-policy'],
+      'camera=(), microphone=(), geolocation=(), payment=()'
+    );
     assert.match(res.headers['content-type'], /text\/html/);
   });
 

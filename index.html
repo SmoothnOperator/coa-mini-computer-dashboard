@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>COA Experiential Learning: Mini Computer System (25ESCS04)</title>
     <meta name="description" content="Interactive Computer Organization and Architecture (Course 25ESCS04) learning dashboard featuring an 8085 Assembly IDE, 4-bit ALSU, Karnaugh map minimizer, common bus RTL, and mini-computer simulation." />
     <meta property="og:title" content="COA Experiential Learning: Mini Computer System (25ESCS04)" />
@@ -27,22 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-      (function() {
-        try {
-          var theme = localStorage.getItem('coa_theme');
-          if (theme === 'light') {
-            document.documentElement.classList.add('light');
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-          }
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body class="font-sans antialiased min-h-screen selection:bg-cyan-500/20 selection:text-cyan-300">
     <div id="root"></div>
