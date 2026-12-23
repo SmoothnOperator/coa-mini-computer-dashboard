@@ -29,14 +29,24 @@ const server = http.createServer((req, res) => {
   // CORS & Security headers
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-  let reqPath = decodeURI(req.url.split('?')[0]);
+  let reqPath;
+  try {
+    reqPath = decodeURI((req.url || '/').split('?')[0]);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
   if (reqPath === '/') reqPath = '/index.html';
 
-  let filePath = path.join(DIST_DIR, reqPath);
+  const resolvedDistDir = path.resolve(DIST_DIR);
+  const safeRelativePath = reqPath.replace(/^[/\\]+/, '');
+  let filePath = path.resolve(resolvedDistDir, safeRelativePath);
 
   // Security: prevent directory traversal
-  if (!filePath.startsWith(DIST_DIR)) {
+  if (filePath !== resolvedDistDir && !filePath.startsWith(resolvedDistDir + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
     return;
